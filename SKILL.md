@@ -8,6 +8,8 @@ description: >-
   bilingual translation, Podwise-style structured notes (Summary, Takeaways, Q&A,
   Keywords, Highlights, Mindmap, chaptered Transcript), and direct Notion sync
   via Notion MCP.
+license: MIT
+compatibility: macOS Apple Silicon (M1-M5), Python 3.12+, Notion MCP
 ---
 
 # Podcast to Notion (Local-First Podwise Pipeline)

@@ -1,28 +1,123 @@
-# Podcast to Notion Skill (`podcast-to-notion`)
+<div align="center">
 
-A local-first **Apple Silicon** Agent Skill & Python pipeline that replicates **Podwise** end-to-end — **zero external transcription API keys, zero HuggingFace tokens** — and publishes structured podcast notes + full speaker-diarized transcripts (with English–Chinese bilingual mode) directly into Notion via **Notion MCP**.
+<img src="./assets/social-preview.png" alt="podcast-to-notion — Local-First Podwise Alternative on Apple Silicon" width="100%" />
 
-Works seamlessly with **Antigravity**, **Claude Code**, **Codex**, or as a standalone local CLI.
+# Podcast to Notion Skill
+
+**Local-first Apple Silicon Podwise alternative as an AI Agent Skill — turn any podcast into speaker-diarized, EN↔ZH bilingual Notion notes in ~45 seconds with zero transcription API keys.**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-emerald?style=flat-square)](./LICENSE)
+[![Platform: Apple Silicon](https://img.shields.io/badge/Apple_Silicon-macOS_M1--M5-111827?style=flat-square&logo=apple&logoColor=white)](#requirements)
+[![Engine: MLX + CoreML](https://img.shields.io/badge/Local_AI-MLX_%2B_CoreML-7C3AED?style=flat-square)](#local-apple-silicon-performance)
+[![Sync: Notion MCP](https://img.shields.io/badge/Notion-MCP_Sync-000000?style=flat-square&logo=notion&logoColor=white)](#notion-output-structure)
+[![skills.sh](https://skills.sh/b/JinghaoZhao/podcast-to-notion-skill)](https://skills.sh/JinghaoZhao/podcast-to-notion-skill)
+[![GitHub stars](https://img.shields.io/github/stars/JinghaoZhao/podcast-to-notion-skill?style=flat-square&logo=github&color=f59e0b)](https://github.com/JinghaoZhao/podcast-to-notion-skill/stargazers)
+
+**English** | [简体中文](./README_CN.md)
+
+</div>
 
 ---
 
-## Highlights
+Drop a **Xiaoyuzhou (小宇宙)**, **Apple Podcasts**, **Spotify**, **RSS**, **YouTube**, or local audio link into **Antigravity**, **Claude Code**, or **Codex** — and get a complete **Podwise-style** page synced straight into your Notion database: **Summary**, **Takeaways**, **Q&A**, **Keywords Table**, **Timestamped Highlights**, **2-Level Mindmap**, and **Chaptered Full Transcript** with automatic **EN→ZH `purple_bg` bilingual translation**.
 
-- **100% Local Audio Processing on Apple Silicon**:
-  - **Speaker Diarization**: [`Senko`](https://github.com/narcotic-sh/senko) CoreML Pyannote VAD + CAM++ embeddings (zero `HF_TOKEN`, handles BGM intro/outro + multi-speaker interviews; pure-MLX Sortformer v2.1 fallback included).
-  - **Speech Recognition (ASR)**: [`mlx-community/Qwen3-ASR-1.7B-8bit`](https://huggingface.co/mlx-community/Qwen3-ASR-1.7B-8bit) via `mlx-audio` — excels at Mandarin, English, and mid-sentence ZH-EN code-switching.
-  - **Fast**: A **56-minute** episode diarizes and transcribes in **~45 seconds** on Apple Silicon M5 Pro (~75× real-time, `RTF = 0.013`).
-- **Agent-Powered Synthesis & Bilingual Translation (Zero Extra LLM API)**:
-  - Your coding/assistant agent proofreads ASR homophones using shownotes, resolves real host/guest names, and generates all Podwise sections: **Summary**, **Takeaways**, **Q&A**, **Keywords Table**, **Timestamped Highlights**, **2-Level Mindmap**, and **Chaptered Full Transcript**.
-  - **Automatic EN→ZH Bilingual Mode**: English podcasts automatically receive paired Simplified Chinese translations rendered in Podwise's signature Notion `purple_bg` style across every section and transcript turn.
-- **Multi-Platform Ingestion**:
-  - **Xiaoyuzhou (小宇宙)** (extracts URLs from raw share text, strips `?s=` tracking params, parses shownotes speakers & chapters)
-  - **Apple Podcasts** (iTunes Lookup API + RSS fallback)
-  - **Direct RSS / Atom feeds** (including Podcasting 2.0 `podcast:person`)
-  - **Spotify** (public oEmbed → RSS lookup for non-exclusive shows)
-  - **YouTube** (optional `yt-dlp` extra) & **Local audio files** (`.mp3`, `.m4a`, `.wav`, `.flac`, `.ogg`, etc.)
-- **Production-Hardened Notion MCP Renderer**:
-  - Stdlib-only Notion-flavored Markdown renderer with automatic KaTeX `$` & XML `<` escaping, balanced XML tag hygiene, and deterministic `<= 9,000`-char chunking for reliable Notion MCP uploads.
+## What Gets Synced to Notion
+
+<div align="center">
+  <img src="./assets/notion-preview.png" alt="Synced Notion Output Preview — Full Podwise Bilingual Layout" width="100%" />
+</div>
+
+- **Single-language (`zh`)** for Mandarin episodes (proofread Simplified Chinese with code-switching preserved).
+- **Bilingual (`en_bilingual`)** for English episodes — paired Simplified Chinese translations rendered in Podwise's signature Notion `purple_bg` style across every section, table row, callout, toggle, and speaker turn.
+
+---
+
+## Why Local? Comparison vs. Podwise & Cloud Workflows
+
+| Capability | `podcast-to-notion` (Local Skill) | Podwise (SaaS) | DIY Cloud API Scripts |
+|---|---|---|---|
+| **Cost** | **$0** (uses your Mac + existing AI agent) | Monthly subscription / per-episode quota | Paid ASR + diarization + LLM API bills |
+| **Speed (56-min show)** | **~42–45s (~75× RT)** on Apple M5 Pro | Upload + cloud queue latency | Network upload + API polling |
+| **Audio Privacy** | **100% local** — audio never leaves your Mac | Uploaded to cloud servers | Uploaded to 3rd-party APIs |
+| **API Keys & Tokens** | **Zero** ASR keys, **zero** `HF_TOKEN` | Account + subscription | OpenAI/Deepgram key + gated `HF_TOKEN` |
+| **EN → ZH Bilingual** | Built-in Podwise `purple_bg` across all sections | Paid tier feature | Custom prompt & formatting code |
+| **Supported Sources** | 小宇宙, Apple Podcasts, Spotify, RSS, YouTube, local audio | Major podcast feeds | Usually manual MP3 / RSS only |
+| **Agent + Notion Sync** | Native **Agent Skill** + **Notion MCP** (`≤9,000`-char chunking) | Built-in Notion sync | Fragile REST scripts / manual paste |
+
+---
+
+## Local Apple Silicon Performance
+
+<div align="center">
+  <img src="./assets/benchmark.png" alt="Local Apple Silicon Benchmark — 56 minutes of audio in ~45 seconds" width="100%" />
+</div>
+
+- **Speaker Diarization**: [`Senko`](https://github.com/narcotic-sh/senko) CoreML Pyannote VAD + CAM++ embeddings — **zero `HF_TOKEN`**, handles intro/outro music and multi-speaker interviews cleanly (`6.13s` for 55:57 audio, ~548× RT; pure-MLX Sortformer v2.1 fallback included).
+- **Speech Recognition (ASR)**: [`mlx-community/Qwen3-ASR-1.7B-8bit`](https://huggingface.co/mlx-community/Qwen3-ASR-1.7B-8bit) via `mlx-audio` — turn-aware batched inference that excels at Mandarin, English, and mid-sentence ZH–EN code-switching (`35.91s` for 234 turns / 20,940 chars, ~93× RT).
+- **Production-Hardened Notion Renderer**: Stdlib-only Python renderer (`0.02s`) with automatic KaTeX `$` and XML `<` escaping, balanced Notion XML tag hygiene, and deterministic `≤9,000`-char chunking for zero-truncation Notion MCP uploads.
+
+---
+
+## Quick Install
+
+### 1. Install the Agent Skill
+
+Choose your preferred agent or install via the open `skills` CLI:
+
+```bash
+# Recommended: One-command install via Vercel's open skills CLI (Node.js >= 22.20, supports 75+ agents)
+npx skills add JinghaoZhao/podcast-to-notion-skill -g
+
+# Or target a specific agent directly:
+npx skills add JinghaoZhao/podcast-to-notion-skill -g -a antigravity   # → ~/.gemini/config/skills/
+npx skills add JinghaoZhao/podcast-to-notion-skill -g -a claude-code   # → ~/.claude/skills/
+npx skills add JinghaoZhao/podcast-to-notion-skill -g -a codex         # → ~/.agents/skills/
+npx skills add JinghaoZhao/podcast-to-notion-skill -g -a cursor        # → ~/.cursor/skills/
+```
+
+Or clone directly without Node.js into your agent's global skills directory:
+
+```bash
+# Antigravity
+git clone https://github.com/JinghaoZhao/podcast-to-notion-skill.git ~/.gemini/config/skills/podcast-to-notion
+
+# Claude Code
+git clone https://github.com/JinghaoZhao/podcast-to-notion-skill.git ~/.claude/skills/podcast-to-notion
+
+# Codex
+git clone https://github.com/JinghaoZhao/podcast-to-notion-skill.git ~/.agents/skills/podcast-to-notion
+```
+
+*(Prefer a single copy across multiple agents? Clone once to `~/podcast-to-notion` and symlink into each agent's `skills/` folder.)*
+
+### 2. Bootstrap the Local Python 3.12 MLX Environment
+
+```bash
+cd ~/.gemini/config/skills/podcast-to-notion  # or your installed skill directory
+command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
+uv venv .venv --python 3.12
+uv pip install --python .venv/bin/python -e .
+
+# Optional: enable YouTube URL ingestion
+uv pip install --python .venv/bin/python ".[youtube]"
+```
+
+*(First run downloads the open `Qwen3-ASR-1.7B-8bit` MLX weights (~2 GB) and Senko CoreML/CAM++ weights automatically — **no HuggingFace token required**.)*
+
+### 3. Connect Notion MCP & Target Database
+
+1. Enable the official **Notion MCP** plugin/server in your AI agent.
+2. Copy the sanitized config template and add your podcast database IDs (or simply ask your agent to discover your Notion podcast database on the first run):
+
+```bash
+cp config/notion.example.json config/notion.json
+```
+
+`config/notion.json` is gitignored so your Notion database IDs stay strictly local.
+
+### 4. Drop Any Podcast Link
+
+> *"Process this podcast with `podcast-to-notion` and sync it to my Notion database: `https://www.xiaoyuzhoufm.com/episode/...`"*
 
 ---
 
@@ -51,55 +146,22 @@ Podcast URL / Audio File
 
 ---
 
-## Quick Start
+## Supported Platforms
 
-### 1. Install as an Agent Skill
-
-Clone into your agent's global skills directory (or symlink from a local workspace):
-
-```bash
-# Antigravity
-git clone https://github.com/JinghaoZhao/podcast-to-notion-skill.git ~/.gemini/config/skills/podcast-to-notion
-
-# Or clone anywhere and symlink
-git clone https://github.com/JinghaoZhao/podcast-to-notion-skill.git ~/Podcast
-ln -sfn ~/Podcast ~/.gemini/config/skills/podcast-to-notion
-```
-
-### 2. Bootstrap the Local Python 3.12 MLX Environment
-
-```bash
-cd ~/.gemini/config/skills/podcast-to-notion  # or your cloned directory
-command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
-uv venv .venv --python 3.12
-uv pip install --python .venv/bin/python -e .
-
-# Optional: enable YouTube URL ingestion
-uv pip install --python .venv/bin/python ".[youtube]"
-```
-
-*(First run downloads the open `Qwen3-ASR-1.7B-8bit` MLX weights (~2 GB) and Senko CoreML/CAM++ weights automatically — no HuggingFace token required.)*
-
-### 3. Configure Your Notion Database
-
-1. Connect the official **Notion MCP** plugin/server in your AI client.
-2. Copy the example config and fill in your Notion podcast database IDs (or simply ask your agent to discover your Notion database on the first run):
-
-```bash
-cp config/notion.example.json config/notion.json
-```
-
-`config/notion.json` is gitignored so your Notion database IDs stay strictly local.
-
-### 4. Use It
-
-Just drop any podcast link into your AI agent:
-
-> "Process this podcast with `podcast-to-notion` and sync it to my Notion database: `https://www.xiaoyuzhoufm.com/episode/...`"
+| Platform | Ingestion Method | Notes |
+|---|---|---|
+| **Xiaoyuzhou (小宇宙)** | Native HTML/JSON parser | Extracts URL from raw Chinese share copy, strips `?s=` params, parses shownotes speakers & chapters |
+| **Apple Podcasts** | iTunes Lookup API + RSS fallback | Automatic episode resolution & cover art |
+| **Direct RSS / Atom** | Stdlib XML parser | Supports Podcasting 2.0 `podcast:person` & chapter metadata |
+| **Spotify** | Public oEmbed → RSS lookup | Works for public non-exclusive shows |
+| **YouTube** | Optional `yt-dlp` extra | Extracts audio + embeds `<embed>` video player in Notion |
+| **Local Audio Files** | Direct file ingestion | `.mp3`, `.m4a`, `.wav`, `.flac`, `.ogg`, `.opus`, `.mp4` |
 
 ---
 
 ## Standalone CLI Reference
+
+You can also run the local ingestion, diarization/ASR, and Notion Markdown rendering stages directly from the terminal:
 
 ```bash
 # 1. Ingest episode metadata, shownotes, and audio
@@ -108,10 +170,10 @@ Just drop any podcast link into your AI agent:
 # 2. Run local speaker diarization + MLX Qwen3-ASR transcription
 .venv/bin/python -m podcast_pipeline.transcribe "episodes/<episode_id>"
 
-# Optional: force pure-MLX Sortformer v2.1 diarizer (<= 4 speakers)
+# Optional: use pure-MLX Sortformer v2.1 diarizer (<= 4 speakers)
 .venv/bin/python -m podcast_pipeline.transcribe "episodes/<episode_id>" --backend sortformer
 
-# 3. After writing episodes/<episode_id>/notes.json, render Notion Markdown + chunks
+# 3. After generating episodes/<episode_id>/notes.json, render Notion Markdown + chunks
 .venv/bin/python -m podcast_pipeline.render_notion_md \
   --metadata "episodes/<episode_id>/metadata.json" \
   --notes "episodes/<episode_id>/notes.json" \
@@ -142,9 +204,11 @@ Every synced page mirrors Podwise's structured Notion layout (see [`docs/podwise
 ```text
 .
 ├── SKILL.md                           # Main Agent Skill instructions & runbook
-├── README.md                          # Documentation & setup guide
+├── README.md                          # English documentation
+├── README_CN.md                       # 简体中文文档
 ├── LICENSE                            # MIT License
 ├── pyproject.toml                     # uv / Hatchling package config
+├── assets/                            # Visual previews & benchmark graphics
 ├── config/
 │   └── notion.example.json            # Sanitized Notion database config template
 ├── prompts/
@@ -152,7 +216,6 @@ Every synced page mirrors Podwise's structured Notion layout (see [`docs/podwise
 ├── docs/
 │   └── podwise-notion-spec.md         # Exact Notion-flavored Markdown & chunking spec
 ├── src/podcast_pipeline/
-│   ├── __init__.py
 │   ├── schema.py                      # Canonical dataclasses for metadata, turns & notes
 │   ├── ingest.py                      # Multi-platform episode & audio ingestor
 │   ├── audio.py                       # macOS afconvert / ffmpeg 16 kHz mono WAV prep
@@ -176,12 +239,12 @@ Every synced page mirrors Podwise's structured Notion layout (see [`docs/podwise
 
 ## Requirements
 
-- **macOS on Apple Silicon** (M1/M2/M3/M4/M5; 16 GB+ unified memory recommended)
+- **macOS on Apple Silicon** (M1 / M2 / M3 / M4 / M5; 16 GB+ unified memory recommended)
 - **Python 3.11–3.13** (managed automatically via `uv`)
-- **Notion MCP** connected in your AI agent for automatic Notion publishing (local Markdown output works offline without Notion)
+- **Notion MCP** connected in your AI agent for automatic Notion publishing *(local Markdown output works completely offline without Notion)*
 
 ---
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](./LICENSE) — if this saved you a podcast transcription subscription, consider giving the repo a ⭐!
