@@ -220,6 +220,12 @@ cp config/notion.example.json config/notion.json
 
 ---
 
+## 姐妹项目
+
+如果需要独立的本地交互式 Web 阅读器、Obsidian / SRT / VTT / HTML 多格式导出以及本地 Ollama 支持，欢迎查看姐妹项目 **[PodLocal](https://github.com/JinghaoZhao/podlocal)**（[在线 Demo](https://jinghaozhao.github.io/podlocal/)）。
+
+---
+
 ## 开源协议
 
 [MIT](./LICENSE) —— 如果这个项目帮你省下了播客转录订阅费，欢迎点个 ⭐ Star 支持！

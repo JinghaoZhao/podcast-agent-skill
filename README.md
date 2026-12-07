@@ -247,6 +247,12 @@ Every synced page mirrors Podwise's structured Notion layout (see [`docs/podwise
 
 ---
 
+## Sister Project
+
+Looking for a standalone interactive Web UI, Obsidian/SRT/VTT/HTML export, and local Ollama support? Check out our sister project **[PodLocal](https://github.com/JinghaoZhao/podlocal)** ([Live Demo](https://jinghaozhao.github.io/podlocal/)).
+
+---
+
 ## License
 
 [MIT](./LICENSE) — if this saved you a podcast transcription subscription, consider giving the repo a ⭐!
