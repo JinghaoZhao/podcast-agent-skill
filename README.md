@@ -69,32 +69,34 @@ Choose your preferred agent or install via the open `skills` CLI:
 npx skills add JinghaoZhao/podcast-to-notion-skill -g
 
 # Or target a specific agent directly:
-npx skills add JinghaoZhao/podcast-to-notion-skill -g -a antigravity   # → ~/.gemini/config/skills/
-npx skills add JinghaoZhao/podcast-to-notion-skill -g -a claude-code   # → ~/.claude/skills/
-npx skills add JinghaoZhao/podcast-to-notion-skill -g -a codex         # → ~/.agents/skills/
-npx skills add JinghaoZhao/podcast-to-notion-skill -g -a cursor        # → ~/.cursor/skills/
+npx skills add JinghaoZhao/podcast-to-notion-skill -g -a antigravity
+npx skills add JinghaoZhao/podcast-to-notion-skill -g -a claude-code
+npx skills add JinghaoZhao/podcast-to-notion-skill -g -a codex
+npx skills add JinghaoZhao/podcast-to-notion-skill -g -a cursor
 ```
 
 Or clone directly without Node.js into your agent's global skills directory:
 
 ```bash
-# Antigravity
-git clone https://github.com/JinghaoZhao/podcast-to-notion-skill.git ~/.gemini/config/skills/podcast-to-notion
-
 # Claude Code
 git clone https://github.com/JinghaoZhao/podcast-to-notion-skill.git ~/.claude/skills/podcast-to-notion
 
 # Codex
 git clone https://github.com/JinghaoZhao/podcast-to-notion-skill.git ~/.agents/skills/podcast-to-notion
+
+# Antigravity (or any other Agent Skills client — point to your agent's global skills folder)
+git clone https://github.com/JinghaoZhao/podcast-to-notion-skill.git "$AGENT_SKILLS_DIR/podcast-to-notion"
 ```
 
 *(Prefer a single copy across multiple agents? Clone once to `~/podcast-to-notion` and symlink into each agent's `skills/` folder.)*
 
 ### 2. Bootstrap the Local Python 3.12 MLX Environment
 
+Install [`uv`](https://docs.astral.sh/uv/getting-started/installation/) (e.g., via Homebrew on macOS) and create the local virtual environment inside your installed skill directory (`SKILL_DIR`):
+
 ```bash
-cd ~/.gemini/config/skills/podcast-to-notion  # or your installed skill directory
-command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
+cd "<SKILL_DIR>"
+command -v uv >/dev/null || brew install uv
 uv venv .venv --python 3.12
 uv pip install --python .venv/bin/python -e .
 

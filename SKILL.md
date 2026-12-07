@@ -25,18 +25,18 @@ Podcast URL / Audio
   ─▶ 5. Sync to Notion podcast database via Notion MCP
 ```
 
-All commands below run from the root directory containing this `SKILL.md` (`SKILL_DIR`).
+All commands below run from the skill root directory (`SKILL_DIR`).
 
 ---
 
 ## Prerequisites & First-Time Setup
 
 ### 1. Local Python Environment (Zero Sudo)
-If `.venv/` does not exist inside `SKILL_DIR`, bootstrap it once with `uv`:
+If `.venv/` does not exist inside `SKILL_DIR`, install `uv` (via Homebrew on macOS, or see [Astral's uv installation guide](https://docs.astral.sh/uv/getting-started/installation/)) and bootstrap the environment once:
 
 ```bash
 cd "<SKILL_DIR>"
-command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
+command -v uv >/dev/null || brew install uv
 uv venv .venv --python 3.12
 uv pip install --python .venv/bin/python -e .
 ```

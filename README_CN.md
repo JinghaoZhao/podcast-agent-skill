@@ -69,32 +69,34 @@
 npx skills add JinghaoZhao/podcast-to-notion-skill -g
 
 # 或直接指定目标 Agent：
-npx skills add JinghaoZhao/podcast-to-notion-skill -g -a antigravity   # → ~/.gemini/config/skills/
-npx skills add JinghaoZhao/podcast-to-notion-skill -g -a claude-code   # → ~/.claude/skills/
-npx skills add JinghaoZhao/podcast-to-notion-skill -g -a codex         # → ~/.agents/skills/
-npx skills add JinghaoZhao/podcast-to-notion-skill -g -a cursor        # → ~/.cursor/skills/
+npx skills add JinghaoZhao/podcast-to-notion-skill -g -a antigravity
+npx skills add JinghaoZhao/podcast-to-notion-skill -g -a claude-code
+npx skills add JinghaoZhao/podcast-to-notion-skill -g -a codex
+npx skills add JinghaoZhao/podcast-to-notion-skill -g -a cursor
 ```
 
 如果没有安装 Node.js，也可以直接用 `git clone` 克隆到对应 Agent 的全局 Skills 目录：
 
 ```bash
-# Antigravity
-git clone https://github.com/JinghaoZhao/podcast-to-notion-skill.git ~/.gemini/config/skills/podcast-to-notion
-
 # Claude Code
 git clone https://github.com/JinghaoZhao/podcast-to-notion-skill.git ~/.claude/skills/podcast-to-notion
 
 # Codex
 git clone https://github.com/JinghaoZhao/podcast-to-notion-skill.git ~/.agents/skills/podcast-to-notion
+
+# Antigravity（或其他支持 Agent Skills 的客户端，替换为你的全局 skills 目录）
+git clone https://github.com/JinghaoZhao/podcast-to-notion-skill.git "$AGENT_SKILLS_DIR/podcast-to-notion"
 ```
 
 *（如果同时使用多个 Agent，可只克隆一份到 `~/podcast-to-notion`，再软链接到各自的 `skills/` 目录。）*
 
 ### 2. 初始化本地 Python 3.12 MLX 环境（无需 sudo）
 
+先通过 Homebrew 安装 [`uv`](https://docs.astral.sh/uv/getting-started/installation/)（其他安装方式见官方安装文档），再在已安装的 Skill 目录（`SKILL_DIR`）中初始化环境：
+
 ```bash
-cd ~/.gemini/config/skills/podcast-to-notion  # 进入你的安装目录
-command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
+cd "<SKILL_DIR>"
+command -v uv >/dev/null || brew install uv
 uv venv .venv --python 3.12
 uv pip install --python .venv/bin/python -e .
 

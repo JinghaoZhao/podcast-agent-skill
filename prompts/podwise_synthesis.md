@@ -21,7 +21,7 @@
 
 Determine `"is_bilingual"` before drafting:
 
-| Source Episode Language | `"is_bilingual"` | Output Rule |
+| Source Episode Language | `"is_bilingual"` | JSON Output Format |
 |---|---|---|
 | **Mandarin / Chinese** (`zh-CN` / `zh-TW`), including normal ZH-EN code-switching (occasional English brands/acronyms like `ZARA`, `Shein`, `DTC`, `CapEx`, `AI`) | `false` | **Single-language Chinese.** Write all 6 AI sections and proofread transcript in crisp Simplified Chinese while keeping natural English terms/brands verbatim. Omit `translation` / `*_zh` fields (or leave `null`). |
 | **English** (`en*`) or **true bilingual / English-guest episode** (substantial English speech) | `true` | **Full EN + ZH Bilingual.** Produce original English AND paired Simplified Chinese (`translation`, `question_zh`, `answer_zh`, `term_zh`, `description_zh`, `title_zh`, `summary_zh`) across **all** sections (Summary, Takeaways, Q&A, Keywords, Highlights, Mindmap, and every Transcript chapter/turn). `render_notion_md.py` automatically styles every Chinese block in Podwise's signature `purple_bg`. |
