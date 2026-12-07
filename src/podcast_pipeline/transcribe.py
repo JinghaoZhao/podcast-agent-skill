@@ -203,7 +203,9 @@ def _extract_metadata_hints(
 
     num_speakers: Optional[int] = None
     speakers = meta.get("speakers_from_shownotes") or []
-    if isinstance(speakers, list) and 1 <= len(speakers) <= 4:
+    # Only pass an explicit speaker-count hint when >= 2 speakers are parsed;
+    # many interview podcasts only list the host in podcasters/shownotes.
+    if isinstance(speakers, list) and 2 <= len(speakers) <= 4:
         num_speakers = len(speakers)
 
     lang_primary = str((meta.get("language") or {}).get("primary") or "").lower()
@@ -486,7 +488,7 @@ def run_transcription_pipeline(
             f"{audio_info.sample_rate}Hz mono) in {t_norm:.1f}s"
         )
 
-    # Stage 2: Speaker Diarization (Senko CoreML CAM++ default, Sortformer fallback)
+    # Stage 2: Speaker Diarization (Senko CoreML CAM++ default, Sortformer auto-fallback)
     diar_cache = out_dir / "diarization.json"
     t_diar_0 = time.perf_counter()
     diar_result: DiarizationResult = diarize_audio(
@@ -498,6 +500,32 @@ def run_transcription_pipeline(
         force=force_diarize,
         verbose=verbose,
     )
+    # Guard against Senko collapsing same-gender interview voices into a single mega-cluster
+    # (leaving e.g. >96% under Speaker 1 and <4% on BGM/outro). Auto-fallback to neural Sortformer.
+    top_share = max((s.share_pct for s in diar_result.speaker_stats), default=100.0)
+    if (
+        diarization_backend == "senko"
+        and audio_info.duration_seconds >= 600.0
+        and (eff_num_speakers is None or eff_num_speakers >= 2)
+        and (len(diar_result.turns) < 10 or top_share >= 96.0)
+    ):
+        if verbose:
+            print(
+                f"[diarize] Senko output looks collapsed ({len(diar_result.turns)} turns, "
+                f"top_share={top_share:.1f}%); falling back to MLX Sortformer v2.1 ..."
+            )
+        sf_result = diarize_audio(
+            wav_path,
+            backend="sortformer",
+            model_id=None,
+            num_speakers=eff_num_speakers,
+            cache_path=diar_cache,
+            force=True,
+            verbose=verbose,
+        )
+        sf_top = max((s.share_pct for s in sf_result.speaker_stats), default=100.0)
+        if len(sf_result.turns) > len(diar_result.turns) and sf_top < top_share:
+            diar_result = sf_result
     t_diar = time.perf_counter() - t_diar_0
 
     # Stage 3: Prepare speaker-aware audio slices + run Qwen3-ASR
