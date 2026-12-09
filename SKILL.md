@@ -1,142 +1,114 @@
 ---
-name: podcast-to-notion
+name: podcast-agent-skill
 description: >-
-  Local-first Apple Silicon Podwise-style podcast automation skill. Use when the
-  user shares a podcast episode link (Xiaoyuzhou, Apple Podcasts, RSS, Spotify,
-  YouTube) or local audio file and wants full speaker-diarized transcription
-  (local MLX + CoreML, zero external ASR/LLM APIs), optional English-Chinese
-  bilingual translation, Podwise-style structured notes (Summary, Takeaways, Q&A,
-  Keywords, Highlights, Mindmap, chaptered Transcript), and direct Notion sync
-  via Notion MCP.
+  Universal local-first AI Agent Skill for podcasts (Claude Code, Antigravity,
+  Codex, Cursor, OpenClaw). Use when the user shares any podcast link (Apple
+  Podcasts, Spotify, Overcast, Pocket Casts, Castro, Substack, Podbean,
+  Castbox, Transistor, Buzzsprout, Snipd, YouTube, Xiaoyuzhou, RSS/OPML, or
+  local audio) or wants to search podcasts, run fast local speaker-diarized
+  transcription (75x RT Apple Silicon MLX+CoreML or cross-platform
+  faster-whisper, zero ASR API keys, zero HF_TOKEN), synthesize Podwise-style
+  structured & 9-language bilingual notes (using the host agent with zero extra
+  LLM keys, or any of 14 local/cloud AI providers), ask cross-episode
+  timestamp-cited questions, and export to Obsidian, Notion (MCP or REST API),
+  Readwise, Logseq, Tana, Anki, Markdown, SRT/VTT, HTML, or JSON.
 license: MIT
-compatibility: macOS Apple Silicon (M1-M5), Python 3.12+, Notion MCP
+compatibility: macOS Apple Silicon (M1-M5 MLX+CoreML) & Linux/Windows/Intel (faster-whisper), Python 3.11-3.13
 ---
 
-# Podcast to Notion (Local-First Podwise Pipeline)
+# Podcast Agent Skill (Universal Local-First Podcast Pipeline)
 
-Run a complete, zero-external-API podcast processing pipeline on Apple Silicon Macs:
+Turn any podcast episode — from **15+ global and Chinese podcast platforms** — into structured notes, **9-language bilingual transcripts**, cross-episode cited Q&A, and exports to **11 PKM & study targets** (`Obsidian`, `Notion`, `Readwise`, `Logseq`, `Tana`, `Anki`, `Bear/Apple Notes Markdown`, `SRT`, `VTT`, `HTML`, `JSON`) directly from your AI coding agent (**Claude Code, Antigravity, Codex, Cursor, OpenClaw**).
 
-```text
-Podcast URL / Audio
-  ─▶ 1. Ingest metadata, shownotes & audio (stdlib Python)
-  ─▶ 2. Diarize & transcribe locally (Senko CoreML + MLX Qwen3-ASR)
-  ─▶ 3. Proofread, translate (EN→ZH when applicable) & synthesize Podwise notes (Agent)
-  ─▶ 4. Render exact Notion-flavored Markdown + <=9,000-char chunks (stdlib Python)
-  ─▶ 5. Sync to Notion podcast database via Notion MCP
-```
-
-All commands below run from the skill root directory (`SKILL_DIR`).
+> Looking for a visual Web Reader, double-click macOS App, Docker Compose self-hosting, or native SwiftUI iOS client? Check out sibling flagship repo **[PodLocal](https://github.com/JinghaoZhao/podlocal)** (Live Demo: https://zhaojinghao.com/podlocal/).
 
 ---
 
-## Prerequisites & First-Time Setup
+## Quick Capabilities
 
-### 1. Local Python Environment (Zero Sudo)
-If `.venv/` does not exist inside `SKILL_DIR`, install `uv` (via Homebrew on macOS, or see [Astral's uv installation guide](https://docs.astral.sh/uv/getting-started/installation/)) and bootstrap the environment once:
-
-```bash
-cd "<SKILL_DIR>"
-command -v uv >/dev/null || brew install uv
-uv venv .venv --python 3.12
-uv pip install --python .venv/bin/python -e .
-```
-
-*(Optional: for YouTube URLs, also run `uv pip install --python .venv/bin/python ".[youtube]"`.)*
-
-### 2. Notion Database Configuration (`config/notion.json`)
-Check whether `<SKILL_DIR>/config/notion.json` exists:
-- **If it exists:** Read `data_source_id`, `data_source_url`, and `database_name` from it.
-- **If it does not exist:**
-  1. Search the user's Notion workspace via Notion MCP (`notion-search` for `"Podwise"` or `"Podcast"`) to find their existing podcast database, or ask which Notion database/parent page to use.
-  2. Fetch the database via `notion-fetch` to obtain its `database_id` and `collection://...` `data_source_url` (and `data_source_id`).
-  3. Copy [`config/notion.example.json`](./config/notion.example.json) to `config/notion.json` (gitignored) and populate `database_name`, `database_id`, `data_source_id`, and `data_source_url`.
-
----
-
-## Step-by-Step Execution Runbook
-
-### Stage 1: Ingest Metadata, Shownotes & Audio
-Run the multi-platform ingestor (automatically extracts URLs from raw share text, strips Xiaoyuzhou `?s=` tracking tokens, parses shownotes speakers/chapters, and downloads audio):
-
-```bash
-cd "<SKILL_DIR>"
-.venv/bin/python -m podcast_pipeline.ingest "<PODCAST_URL_OR_LOCAL_AUDIO>"
-```
-
-Outputs in `episodes/<episode_id>/`:
-- `metadata.json` (canonical URL, show/episode title, publish date, cover URL, language hint, shownotes speakers & timestamped chapters)
-- `shownotes.md`
-- `audio.<ext>`
-
-### Stage 2: Local Speaker Diarization & ASR (Apple Silicon MLX + CoreML)
-Run local diarization (`Senko` CoreML Pyannote VAD + CAM++, zero HuggingFace token) + turn-aware batched ASR (`mlx-community/Qwen3-ASR-1.7B-8bit`):
-
-```bash
-cd "<SKILL_DIR>"
-.venv/bin/python -m podcast_pipeline.transcribe "episodes/<episode_id>"
-```
-
-*(Tip: use `--backend sortformer` as an alternative pure-MLX diarizer for ≤4-speaker interviews. Never scrape raw URLs or metadata into `--hotwords`.)*
-
-Outputs in `episodes/<episode_id>/`:
-- `audio_16k.wav` (normalized via macOS `/usr/bin/afconvert` with `ffmpeg` fallback)
-- `diarization.json`
-- `transcript_raw.json` & `transcript_raw.md`
-
-**Spot-check before moving on:** Verify `transcript_raw.md` covers the full episode duration (start, middle, and outro) and separates speakers cleanly.
-
-### Stage 3: Agent Proofreading, Bilingual Translation & Podwise Synthesis
-Read [`prompts/podwise_synthesis.md`](./prompts/podwise_synthesis.md) for the full quality bar and JSON schema, then produce `episodes/<episode_id>/notes.json`:
-
-1. **Detect Mode:**
-   - **Chinese / Mandarin episodes** (even with minor English brand/tech code-switching): `"is_bilingual": false` → single-language proofread Simplified Chinese.
-   - **English or true bilingual episodes**: `"is_bilingual": true` → full paired English + Simplified Chinese across **every** section and speaker turn (rendered automatically with Notion's `purple_bg` highlight).
-2. **Resolve Real Speaker Names:** Map `Speaker 1`/`Speaker 2` to real host/guest names using `shownotes.md` and opening introductions.
-3. **Lossless ASR Proofreading:** Correct homophones, brand names, and jargon using `shownotes.md` and context — never summarize away or drop transcript turns. For long episodes (100+ turns), load `transcript_raw.json` via a small script to apply surgical proofreading + chapter grouping losslessly rather than hand-retyping tens of thousands of characters.
-4. **Author All 6 Structured Sections:**
-   - `summary` (1–3 dense paragraphs)
-   - `takeaways` (8–12 concrete, high-signal bullets)
-   - `qas` (10–18 substantive Q&A pairs, grounded strictly in the transcript)
-   - `keywords` (10–25 contextual terms/glossary entries)
-   - `highlights` (8–15 verbatim quotes with exact `HH:MM:SS` timestamps)
-   - `mindmap` (2–5 Parts → Chapters → flat bullets; strictly 2 toggle levels)
-   - `chapters` (aligned to shownotes chapters or 6–15 logical chapters, each with a concrete 2–4 sentence `summary` and full chronological `turns[]`)
-
-### Stage 4: Render Notion-Flavored Markdown & Upload Chunks
-Run the stdlib renderer to generate `final_podwise.md`, `notion_payload.json`, and `notion_chunks/chunk_*.md` (each `<= 9,000` chars, cleanly split on section/chapter/turn boundaries with KaTeX `$` and XML `<` escaping):
-
-```bash
-cd "<SKILL_DIR>"
-.venv/bin/python -m podcast_pipeline.render_notion_md \
-  --metadata "episodes/<episode_id>/metadata.json" \
-  --notes "episodes/<episode_id>/notes.json" \
-  --out-dir "episodes/<episode_id>"
-```
-
-See [`docs/podwise-notion-spec.md`](./docs/podwise-notion-spec.md) for the full Notion-flavored Markdown layout specification.
-
-### Stage 5: Sync to Notion via Notion MCP
-1. **Check Notion Markdown Spec & Deduplicate:**
-   - Fetch `notion://docs/notion-flavored-markdown-spec` via `notion-fetch` (required by Notion MCP before writing).
-   - Search the target database (`notion-search` with `data_source_url` from `notion_payload.json`) to avoid creating duplicate pages.
-2. **Create Page:**
-   - Call `notion-create-pages` (`allow_async: false`) with:
-     - `parent`: `{"type": "data_source_id", "data_source_id": "<from notion_payload.json>"}`
-     - `pages`: single item with `icon` (external cover URL), `properties` = `mcp_safe_properties` (`Episode`, `Podcast`, `Link` — avoids `:`/space key coercion in some MCP tool serializers), and `content` = `chunk_01_main.md` (or minimal `<audio>` + `<table-of-contents>` header if chunk 1 is large).
-3. **Append Remaining Chunks Sequentially:**
-   - For each remaining file in `notion_chunks/` in order (`chunk_02_main_cont.md`, `chunk_03_transcript.md`, ...), call `notion-update-page` with `allow_async: false`, `page_id` = created page ID, `command: "insert_content"`, `position: {"type": "end"}`, and exact verbatim chunk text.
-   - *(Note: If your current model's `call_mcp_tool` runtime has trouble serializing nested objects inside `Arguments`, delegate Stage 5 to a subagent with `EnableMCPTools: true` that reads `notion_payload.json` and `notion_chunks/*` verbatim.)*
-4. **Verify Live Page:**
-   - Fetch the created page via `notion-fetch` to confirm zero truncation (`truncated: false`), intact audio embed, TOC, all 7 headings, and full closing outro.
+- **15+ Podcast Inputs + Built-in Discovery**:
+  - Live Apple iTunes podcast search (`podcast-agent search "<query>"`) & RSS episode previews (`--episodes`).
+  - Direct episode URL resolution: **Apple Podcasts**, **Spotify** (oEmbed → RSS), **Overcast**, **Pocket Casts**, **Castro**, **Substack Podcasts**, **Podbean**, **Castbox**, **Transistor**, **Buzzsprout**, **Snipd** share links, **YouTube** (`yt-dlp`), **Xiaoyuzhou (小宇宙)** (auto-extracts URL from raw share text, strips `?s=`, parses shownotes chapters), **RSS / Atom**, **OPML** subscription imports, any webpage with JSON-LD `PodcastEpisode` / `<audio>` / `og:audio`, and local audio files.
+- **Cross-Platform Local Acoustic Pipeline (Zero ASR API Keys, Zero `HF_TOKEN`)**:
+  - **Apple Silicon (`--asr-backend mlx`, default on macOS arm64)**: `/usr/bin/afconvert` + `Senko` CoreML Pyannote VAD & CAM++ diarization (automatic pure-MLX Sortformer fallback) + `mlx-community/Qwen3-ASR-1.7B-8bit` (~45s for a 56-min episode, ~75× RT).
+  - **Linux / Windows / Intel Mac (`--asr-backend faster-whisper`, automatic fallback)**: runs cleanly with `faster-whisper` (`int8` CPU / `float16` NVIDIA CUDA).
+- **Zero-Extra-Key Host Agent Synthesis OR 14 Standalone AI Providers**:
+  - **Host Agent Mode (Recommended inside Claude Code / Antigravity / Codex / Cursor)**: Run Stages 1–2 locally (`ingest` + `transcribe`), then synthesize `notes.json` directly using your active Agent context following `prompts/podwise_synthesis.md` — **zero extra LLM API keys required**!
+  - **Standalone CLI / Batch Mode**: Supports **14 built-in AI platforms** (`ollama`, `gemini`, `groq`, `openrouter`, `openai`, `anthropic`, `xai`, `deepseek`, `together`, `mistral`, `siliconflow`, `lmstudio`, `vllm`, `custom`) via `~/.podlocal/config.json` or environment variables, plus `--llm none` for pure offline transcription.
+- **Universal 9-Language Bilingual Mode (`--target-lang`)**:
+  - Choose `none` (monolingual), `en`, `zh`, `ja`, `ko`, `es`, `fr`, `de`, or `pt`.
+- **11 Output Targets (`--export`)**:
+  - `obsidian` (YAML frontmatter, callouts, `[[wiki-links]]`, nested mindmap)
+  - `notion-md` / `notion-api` (Podwise Notion-flavored Markdown with `purple_bg`, `<audio>`, `<toggle>`, `<callout>`, KaTeX `$` & XML `<` escaping, `≤9,000`-char chunks for Notion MCP, plus optional direct REST API)
+  - `readwise-csv` / `readwise-api` (official Readwise Highlights CSV or direct API via `READWISE_TOKEN`)
+  - `logseq` (`property:: value` outliner + collapsed transcript)
+  - `tana` (`%%tana%%` `#podcast` supertag)
+  - `anki` (Anki 2.1.54+ `.tsv` flashcards from Glossary + Q&As + Bilingual Highlights)
+  - `markdown` (Clean GFM for Bear, Apple Notes, Craft, Capacities, Heptabase, Joplin)
+  - `srt`, `vtt` (speaker-prefixed & optional bilingual subtitles)
+  - `html` (single-file offline Light/Dark reader), `json`
+- **Cross-Episode "Ask Your Library" RAG**:
+  - `podcast-agent ask "<question>"` searches across all processed episodes with bilingual EN+CJK BM25 + optional LLM synthesis and returns grounded `[MM:SS]` timestamp citations.
 
 ---
 
-## Validation & Self-Tests
+## Standard Agent Execution Workflow
 
-Verify the local toolchain at any time:
+### Step 0: Resolve Environment
+Locate the skill root containing `pyproject.toml`, `src/podcast_pipeline/`, and `prompts/podwise_synthesis.md`. Run commands with `PYTHONPATH=src` using the repo's `.venv/bin/python` (or `uv run` / installed `podcast-agent`).
 
+### Step 1: Discover or Ingest Episode
 ```bash
-cd "<SKILL_DIR>"
-.venv/bin/python -m unittest discover -s tests -v
-.venv/bin/python -m podcast_pipeline.render_notion_md --self-test
+# Optional: search podcasts via Apple iTunes
+PYTHONPATH=src python -m podcast_pipeline search "Acquired" --country us
+
+# Ingest any supported URL or local audio file
+PYTHONPATH=src python -m podcast_pipeline.ingest "<url_or_audio_path>" --out episodes/
 ```
+Outputs `episodes/<episode_id>/metadata.json` + downloaded audio file.
+
+### Step 2: Local Diarization + Transcription (Zero API Keys)
+```bash
+PYTHONPATH=src python -m podcast_pipeline.transcribe episodes/<episode_id>
+```
+Auto-selects Apple Silicon MLX+CoreML (`~75× RT`) or cross-platform `faster-whisper`, writing `transcript.json` and `transcript_prompt.md`.
+
+### Step 3: Synthesize Structured Notes (Choose A or B)
+- **Option A — Host Agent Synthesis (Zero Extra LLM Key)**: Read `episodes/<episode_id>/metadata.json`, `episodes/<episode_id>/transcript_prompt.md`, and `prompts/podwise_synthesis.md`. Generate `episodes/<episode_id>/notes.json` (7 sections: Summary, Takeaways, Q&A, Keywords/Glossary, Highlights, 2-level Mindmap, Chaptered Transcript; add target-language translations if the user requested bilingual mode).
+- **Option B — Automated LLM / Local Ollama / 14 AI Providers**:
+```bash
+PYTHONPATH=src python -m podcast_pipeline run "<url_or_audio_path>" \
+  --llm auto \
+  --target-lang none \
+  --export obsidian,notion-md,anki,readwise-csv,srt
+```
+
+### Step 4: Export to User's Preferred Platform(s)
+```bash
+# Export to any combination of the 11 supported targets (or `all-pkm`)
+PYTHONPATH=src python -m podcast_pipeline export episodes/<episode_id> \
+  --format obsidian,notion-md,readwise-csv,logseq,tana,anki,markdown,srt,vtt,html
+```
+- **If exporting to Notion via Notion MCP**:
+  1. Run `PYTHONPATH=src python -m podcast_pipeline.render_notion_md episodes/<episode_id>` to produce `final_podwise.md` and `notion_chunks/chunk_*.md` (every chunk safely `<= 9,000` chars with `$` and `<` escaped).
+  2. Discover the target Notion database/parent page dynamically via Notion MCP `notion-search` (never hardcode database IDs).
+  3. Create the page with `chunk_01.md` and append subsequent chunks via `notion-update-page` (`insert_content_after`).
+- **If exporting to Obsidian / Logseq / Anki / Readwise / Tana / Bear / SRT**:
+  - Save the generated artifact directly into the user's vault/folder or return the file paths cleanly.
+
+### Step 5: RSS / OPML Automation & Library Q&A
+```bash
+# Import OPML subscriptions & batch-process new episodes
+PYTHONPATH=src python -m podcast_pipeline feed import subscriptions.opml
+PYTHONPATH=src python -m podcast_pipeline watch --once --limit 1 --llm auto --export obsidian
+
+# Query across your entire processed podcast library
+PYTHONPATH=src python -m podcast_pipeline ask "What did guests say about local inference?"
+```
+
+---
+
+## Guardrails
+1. **Zero Hardcoded Secrets or IDs**: Never commit API keys, Notion database IDs, or personal tokens. Read secrets from environment variables or `~/.podlocal/config.json` (`0o600`).
+2. **Escape Notion Markdown**: Always generate Notion payloads through `render_notion_md.py` or `exporters.py` so `$` (KaTeX) and `<` (XML) never break Notion MCP uploads.
+3. **Honest Trade-Offs**: Multi-speaker diarization via Senko CoreML is native to Apple Silicon; Linux/Windows `faster-whisper` runs as a clean single-speaker track.
