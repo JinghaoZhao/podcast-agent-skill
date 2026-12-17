@@ -10,7 +10,7 @@
 
 </div>
 
-> `podcast-to-notion-skill`에서 **`podcast-agent-skill` (`v0.2.0`)**으로 확장·개명되었습니다(기존 GitHub 링크는 자동 301 리다이렉트). 시각적 웹 리더, macOS 앱, Docker, iOS 앱을 원하시면 형제 프로젝트 **[PodLocal](https://github.com/JinghaoZhao/podlocal)**([라이브 데모](https://zhaojinghao.com/podlocal/))을 확인해 보세요.
+> `podcast-to-notion-skill`에서 **`podcast-agent-skill` (`v0.2.0`)**으로 확장·개명되었습니다(기존 GitHub 링크는 자동 301 리다이렉트). 시각적 웹 리더, macOS 앱, Docker, iOS 앱을 원하시면 형제 프로젝트 **[PodLocal](https://github.com/JinghaoZhao/podlocal)**([기기 선택](https://podlocal.madvincent.app/ko/#start))을 확인해 보세요.
 
 ## 원클릭 설치
 

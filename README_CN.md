@@ -17,7 +17,7 @@
 
 > **由 `podcast-to-notion-skill` 正式升级更名为 `podcast-agent-skill`（`v0.2.0`）！** 所有旧 GitHub 链接永久自动 301 跳转。原生 Notion MCP 紫底双语同步依然 100% 保留，同时全面升级为 **15+ 全球播客输入 + 11 种知识库导出 + 9 语种双语 + 14 个 AI 平台 + macOS/Linux/Win 跨平台本地转写**！
 >
-> **想要带可视化 Web 阅读器、双击启动 macOS App、Docker 自托管或原生 SwiftUI iOS App 的完整客户端？** 请看兄弟旗舰仓库 **[PodLocal](https://github.com/JinghaoZhao/podlocal)**（[零安装在线 Demo →](https://zhaojinghao.com/podlocal/)）。
+> **想要带可视化 Web 阅读器、双击启动 macOS App、Docker 自托管或原生 SwiftUI iOS App 的完整客户端？** 请看兄弟旗舰仓库 **[PodLocal](https://github.com/JinghaoZhao/podlocal)**（[选择你的设备](https://podlocal.madvincent.app/zh/#start)）。
 
 ---
 

@@ -10,6 +10,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald?style=flat-square)](./LICENSE)
 [![Works with: Claude Code · Antigravity · Codex · Cursor](https://img.shields.io/badge/Agent_Skill-Claude_Code_%C2%B7_Antigravity_%C2%B7_Codex_%C2%B7_Cursor-7C3AED?style=flat-square)](#1-click-install-for-ai-agents)
 [![Local ASR: MLX + faster-whisper](https://img.shields.io/badge/Local_ASR-75x_RT_MLX_%2B_faster--whisper-0EA5E9?style=flat-square)](#local-acoustic-performance)
+[![Featured in: agentic-awesome-skills (51k★)](https://img.shields.io/badge/Featured_in-agentic--awesome--skills_(51k★)-10B981?style=flat-square&logo=github)](https://github.com/sickn33/agentic-awesome-skills/blob/main/skills/podcast-local-notes/SKILL.md)
 [![GitHub stars](https://img.shields.io/github/stars/JinghaoZhao/podcast-agent-skill?style=flat-square&logo=github&color=f59e0b)](https://github.com/JinghaoZhao/podcast-agent-skill/stargazers)
 
 **English** | [简体中文](./README_CN.md) | [日本語](./README_JA.md) | [한국어](./README_KO.md)
@@ -18,7 +19,7 @@
 
 > **Renamed from `podcast-to-notion-skill` → `podcast-agent-skill` (`v0.2.0`)!** All previous GitHub links redirect automatically. Notion MCP sync remains 100% first-class — now expanded to **15+ podcast platforms**, **11 PKM/study exports**, **9 languages**, **14 AI providers**, and **cross-platform macOS + Linux + Windows** local transcription!
 >
-> **Want a visual Web Reader, double-click macOS App, Docker Compose self-hosting, or native SwiftUI iOS App?** Check out our sibling flagship app **[PodLocal](https://github.com/JinghaoZhao/podlocal)** ([Live Zero-Install Demo →](https://zhaojinghao.com/podlocal/)).
+> **Want a visual Web Reader, double-click macOS App, Docker Compose self-hosting, or native SwiftUI iOS App?** Check out our sibling flagship app **[PodLocal](https://github.com/JinghaoZhao/podlocal)** ([🚀 Live Zero-Install Sample Note →](https://podlocal.madvincent.app/demo/) · `brew install --cask jinghaozhao/tap/podlocal`).
 
 ---
 
@@ -124,7 +125,7 @@ podcast-agent watch --once --limit 1 --llm auto --export obsidian,logseq
 |---|---|---|
 | **Best For** | AI coding agent users (**Claude Code / Antigravity / Codex / Cursor**) who want a lightweight, zero-bloat skill + CLI | Anyone wanting a full **Visual Web Reader**, double-click **macOS `.app`**, **Docker Compose**, **Mobile PWA**, & native **SwiftUI iOS App** |
 | **Inputs / Outputs / ASR** | Identical core engine: 15+ platforms, 11 exports, 9 languages, 14 AI providers, MLX + `faster-whisper` | Same core engine + interactive Web UI (`⌘J`/`⌘⇧J` clickable audio seek, visual `⚙️ Settings`, Discover tab, iOS Share Extension) |
-| **Install** | `npx skills add JinghaoZhao/podcast-agent-skill -g` | [Live Demo](https://zhaojinghao.com/podlocal/) · `PodLocal.app` · `docker run` · `uvx` |
+| **Install** | `npx skills add JinghaoZhao/podcast-agent-skill -g` | [Live Sample Note](https://podlocal.madvincent.app/demo/) · `brew install --cask jinghaozhao/tap/podlocal` · `docker run` · `uvx` |
 
 ---
 

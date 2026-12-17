@@ -10,7 +10,7 @@
 
 </div>
 
-> `podcast-to-notion-skill` から **`podcast-agent-skill` (`v0.2.0`)** へアップグレード・改名しました（旧 URL は自動で 301 リダイレクトされます）。Web UI・macOS アプリ・Docker・iOS アプリをお探しの場合は兄弟プロジェクト **[PodLocal](https://github.com/JinghaoZhao/podlocal)**（[オンラインデモ](https://zhaojinghao.com/podlocal/)）もご覧ください。
+> `podcast-to-notion-skill` から **`podcast-agent-skill` (`v0.2.0`)** へアップグレード・改名しました（旧 URL は自動で 301 リダイレクトされます）。Web UI・macOS アプリ・Docker・iOS アプリをお探しの場合は兄弟プロジェクト **[PodLocal](https://github.com/JinghaoZhao/podlocal)**（[端末を選ぶ](https://podlocal.madvincent.app/ja/#start)）もご覧ください。
 
 ## インストール（1 コマンド）
 
