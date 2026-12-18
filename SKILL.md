@@ -1,26 +1,16 @@
 ---
 name: podcast-agent-skill
-description: >-
-  Universal local-first AI Agent Skill for podcasts (Claude Code, Antigravity,
-  Codex, Cursor, OpenClaw). Use when the user shares any podcast link (Apple
-  Podcasts, Spotify, Overcast, Pocket Casts, Castro, Substack, Podbean,
-  Castbox, Transistor, Buzzsprout, Snipd, YouTube, Xiaoyuzhou, RSS/OPML, or
-  local audio) or wants to search podcasts, run fast local speaker-diarized
-  transcription (75x RT Apple Silicon MLX+CoreML or cross-platform
-  faster-whisper, zero ASR API keys, zero HF_TOKEN), synthesize Podwise-style
-  structured & 9-language bilingual notes (using the host agent with zero extra
-  LLM keys, or any of 14 local/cloud AI providers), ask cross-episode
-  timestamp-cited questions, and export to Obsidian, Notion (MCP or REST API),
-  Readwise, Logseq, Tana, Anki, Markdown, SRT/VTT, HTML, or JSON.
+description: Universal local-first AI Agent Skill for podcasts across Claude Code, Antigravity, Codex, Cursor, and OpenClaw. Transcribe episodes from 15+ podcast platforms locally with zero-HF_TOKEN diarization (75x RT Apple Silicon MLX + CoreML or faster-whisper), synthesize 9-language bilingual notes, run cited Q&A, and export to Obsidian, Notion, Readwise, Logseq, Tana, Anki, Markdown, or SRT.
 license: MIT
-compatibility: macOS Apple Silicon (M1-M5 MLX+CoreML) & Linux/Windows/Intel (faster-whisper), Python 3.11-3.13
+metadata:
+  version: "0.2.0"
 ---
 
 # Podcast Agent Skill (Universal Local-First Podcast Pipeline)
 
 Turn any podcast episode — from **15+ global and Chinese podcast platforms** — into structured notes, **9-language bilingual transcripts**, cross-episode cited Q&A, and exports to **11 PKM & study targets** (`Obsidian`, `Notion`, `Readwise`, `Logseq`, `Tana`, `Anki`, `Bear/Apple Notes Markdown`, `SRT`, `VTT`, `HTML`, `JSON`) directly from your AI coding agent (**Claude Code, Antigravity, Codex, Cursor, OpenClaw**).
 
-> Looking for a visual Web Reader, double-click macOS App, Docker Compose self-hosting, or native SwiftUI iOS client? Check out sibling flagship repo **[PodLocal](https://github.com/JinghaoZhao/podlocal)** (Live Demo: https://zhaojinghao.com/podlocal/).
+> Looking for a visual Web Reader, double-click macOS App, Docker Compose self-hosting, or native SwiftUI iOS client? Check out sibling flagship repo **[PodLocal](https://github.com/JinghaoZhao/podlocal)** (Live Demo: https://podlocal.madvincent.app/demo/).
 
 ---
 
