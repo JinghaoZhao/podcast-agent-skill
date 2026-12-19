@@ -5,18 +5,52 @@ build-backend = "hatchling.build"
 [project]
 name = "podcast-agent-skill"
 version = "0.2.0"
-description = "Universal local-first AI Agent Skill for podcasts — 15+ input platforms, 75x RT Apple Silicon MLX + cross-platform faster-whisper, 9-language bilingual notes, 14 AI providers or zero-key host agent synthesis, Ask Your Library RAG, and 11 exports (Obsidian, Notion, Readwise, Logseq, Tana, Anki, Markdown, SRT/VTT, HTML)"
+description = "Universal local-first AI Agent Skill for podcasts — 15+ input platforms, 75x RT Apple Silicon MLX + cross-platform faster-whisper, 9-language bilingual notes, Ask Your Library RAG, and 11 PKM exports"
+readme = "README.md"
 license = { text = "MIT" }
+authors = [
+    { name = "Jinghao Zhao" },
+]
 requires-python = ">=3.11,<3.14"
+keywords = [
+    "podcast",
+    "ai-agent",
+    "agent-skill",
+    "claude-code",
+    "mlx",
+    "apple-silicon",
+    "whisper",
+    "speaker-diarization",
+    "obsidian",
+    "notion",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 dependencies = [
     "mlx-audio>=0.4.0; sys_platform == 'darwin' and platform_machine == 'arm64'",
-    "senko @ git+https://github.com/narcotic-sh/senko.git ; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "senko>=0.2.2; sys_platform == 'darwin' and platform_machine == 'arm64'",
     "soundfile>=0.12.1",
     "numpy>=1.26.0",
     "scipy>=1.13.0",
     "httpx>=0.27.0",
     "beautifulsoup4>=4.12.0",
 ]
+
+[project.urls]
+Homepage = "https://podlocal.madvincent.app"
+Repository = "https://github.com/JinghaoZhao/podcast-agent-skill"
+Issues = "https://github.com/JinghaoZhao/podcast-agent-skill/issues"
 
 [project.optional-dependencies]
 whisper = [
@@ -41,8 +75,17 @@ dev = [
 podcast-agent = "podcast_pipeline.cli:main"
 podcast-notes = "podcast_pipeline.cli:main"
 
-[tool.hatch.metadata]
-allow-direct-references = true
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/prompts",
+    "/config",
+    "/README.md",
+    "/LICENSE",
+    "/SKILL.md",
+    "/pyproject.toml",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/podcast_pipeline"]
