@@ -22,5 +22,5 @@ npx skills add JinghaoZhao/podcast-agent-skill -g
 - **15+ 글로벌 팟캐스트 입력 + iTunes 검색**: Apple Podcasts, Spotify, Overcast, Pocket Casts, Castro, Substack, Snipd, YouTube, Xiaoyuzhou, RSS/OPML, 로컬 오디오.
 - **11가지 내보내기**: Obsidian, Notion(MCP + REST API), Readwise(API + CSV), Logseq, Tana, Anki 플래시카드(`.tsv`), Clean Markdown(Bear / Apple Notes / Craft), SRT/VTT 이중언어 자막, HTML, JSON.
 - **크로스 플랫폼 로컬 음성 인식**: Apple Silicon은 MLX + CoreML Senko(56분 오디오 약 45초, `HF_TOKEN` 불필요), Linux/Windows는 `faster-whisper` 자동 지원.
-- **추가 API 키 없는 호스트 에이전트 요약 + 14개 AI 플랫폼 지원**: Ollama, Gemini Free Tier, Groq, OpenRouter, OpenAI, Claude, DeepSeek 등.
+- **추가 API 키 없는 호스트 에이전트 요약 + 13개 AI 플랫폼 지원**: Ollama, Gemini Free Tier, Groq, OpenRouter, OpenAI, DeepSeek 등.
 - **9개 언어 이중언어 모드 (`--target-lang ko` 등)**: 외국어 팟캐스트 학습 및 Anki 카드 자동 생성에 최적화되어 있습니다.

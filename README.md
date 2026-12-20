@@ -17,7 +17,7 @@
 
 </div>
 
-> **Renamed from `podcast-to-notion-skill` → `podcast-agent-skill` (`v0.2.0`)!** All previous GitHub links redirect automatically. Notion MCP sync remains 100% first-class — now expanded to **15+ podcast platforms**, **11 PKM/study exports**, **9 languages**, **14 AI providers**, and **cross-platform macOS + Linux + Windows** local transcription!
+> **Renamed from `podcast-to-notion-skill` → `podcast-agent-skill` (`v0.2.0`)!** All previous GitHub links redirect automatically. Notion MCP sync remains 100% first-class — now expanded to **15+ podcast platforms**, **11 PKM/study exports**, **9 languages**, **13 open & developer-friendly AI providers**, and **cross-platform macOS + Linux + Windows** local transcription!
 >
 > **Want a visual Web Reader, double-click macOS App, Docker Compose self-hosting, or native SwiftUI iOS App?** Check out our sibling flagship app **[PodLocal](https://github.com/JinghaoZhao/podlocal)** ([🚀 Live Zero-Install Sample Note →](https://podlocal.madvincent.app/demo/) · `brew install --cask jinghaozhao/tap/podlocal`).
 
@@ -61,7 +61,7 @@ Then simply paste any podcast link or ask your agent:
   - **Apple Silicon Macs (`--asr-backend mlx`)**: ~45s for a 56-minute episode (~75× RT) via **Senko** CoreML diarization + **Qwen3-ASR-1.7B-8bit** MLX.
   - **Linux / Windows / Intel Macs (`--asr-backend faster-whisper`)**: automatic cross-platform fallback (`int8` CPU / `float16` CUDA).
 - **Zero-Extra-Key Host Agent Synthesis OR 14 AI Platforms**:
-  - Let **Claude Code / Antigravity / Codex / Cursor** synthesize notes directly with zero extra API keys — or automate batch CLI runs with **Ollama, LM Studio, vLLM, Google Gemini (Free Tier), Groq (Free Tier), OpenRouter, OpenAI, Anthropic, xAI Grok, DeepSeek, Together AI, Mistral AI, SiliconFlow**, or any custom OpenAI-compatible endpoint.
+  - Let **Claude Code / Antigravity / Codex / Cursor** synthesize notes directly with zero extra API keys — or automate batch CLI runs with **Ollama, LM Studio, vLLM, Google Gemini (Free Tier), Groq (Free Tier), OpenRouter, OpenAI, xAI Grok, DeepSeek, Together AI, Mistral AI, SiliconFlow**, or any custom OpenAI-compatible endpoint.
 - **Universal 9-Language Bilingual Mode (`--target-lang`)**:
   - `none` (monolingual), `en`, `zh`, `ja`, `ko`, `es`, `fr`, `de`, `pt`.
 - **Cross-Episode "Ask Your Library" RAG (`podcast-agent ask`)**:
@@ -124,7 +124,7 @@ podcast-agent watch --once --limit 1 --llm auto --export obsidian,logseq
 | | **`podcast-agent-skill` (This Repo)** | **[`PodLocal`](https://github.com/JinghaoZhao/podlocal)** |
 |---|---|---|
 | **Best For** | AI coding agent users (**Claude Code / Antigravity / Codex / Cursor**) who want a lightweight, zero-bloat skill + CLI | Anyone wanting a full **Visual Web Reader**, double-click **macOS `.app`**, **Docker Compose**, **Mobile PWA**, & native **SwiftUI iOS App** |
-| **Inputs / Outputs / ASR** | Identical core engine: 15+ platforms, 11 exports, 9 languages, 14 AI providers, MLX + `faster-whisper` | Same core engine + interactive Web UI (`⌘J`/`⌘⇧J` clickable audio seek, visual `⚙️ Settings`, Discover tab, iOS Share Extension) |
+| **Inputs / Outputs / ASR** | Identical core engine: 15+ platforms, 11 exports, 9 languages, 13 open & developer-friendly AI providers, MLX + `faster-whisper` | Same core engine + interactive Web UI (`⌘J`/`⌘⇧J` clickable audio seek, visual `⚙️ Settings`, Discover tab, iOS Share Extension) |
 | **Install** | `npx skills add JinghaoZhao/podcast-agent-skill -g` | [Live Sample Note](https://podlocal.madvincent.app/demo/) · `brew install --cask jinghaozhao/tap/podlocal` · `docker run` · `uvx` |
 
 ---

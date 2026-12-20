@@ -24,7 +24,7 @@ Turn any podcast episode — from **15+ global and Chinese podcast platforms** �
   - **Linux / Windows / Intel Mac (`--asr-backend faster-whisper`, automatic fallback)**: runs cleanly with `faster-whisper` (`int8` CPU / `float16` NVIDIA CUDA).
 - **Zero-Extra-Key Host Agent Synthesis OR 14 Standalone AI Providers**:
   - **Host Agent Mode (Recommended inside Claude Code / Antigravity / Codex / Cursor)**: Run Stages 1–2 locally (`ingest` + `transcribe`), then synthesize `notes.json` directly using your active Agent context following `prompts/podwise_synthesis.md` — **zero extra LLM API keys required**!
-  - **Standalone CLI / Batch Mode**: Supports **14 built-in AI platforms** (`ollama`, `gemini`, `groq`, `openrouter`, `openai`, `anthropic`, `xai`, `deepseek`, `together`, `mistral`, `siliconflow`, `lmstudio`, `vllm`, `custom`) via `~/.podlocal/config.json` or environment variables, plus `--llm none` for pure offline transcription.
+  - **Standalone CLI / Batch Mode**: Supports **13 built-in AI platforms (Anthropic/Claude removed)** (`ollama`, `gemini`, `groq`, `openrouter`, `openai`, `xai`, `deepseek`, `together`, `mistral`, `siliconflow`, `lmstudio`, `vllm`, `custom`) via `~/.podlocal/config.json` or environment variables, plus `--llm none` for pure offline transcription.
 - **Universal 9-Language Bilingual Mode (`--target-lang`)**:
   - Choose `none` (monolingual), `en`, `zh`, `ja`, `ko`, `es`, `fr`, `de`, or `pt`.
 - **11 Output Targets (`--export`)**:

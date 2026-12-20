@@ -132,7 +132,6 @@ class TestConfigStore(unittest.TestCase):
             "openrouter",
             "siliconflow",
             "openai",
-            "anthropic",
             "groq",
             "together",
             "mistral",
@@ -141,7 +140,7 @@ class TestConfigStore(unittest.TestCase):
             "vllm",
             "custom",
         }
-        self.assertEqual(len(PROVIDER_PRESETS), 14)
+        self.assertEqual(len(PROVIDER_PRESETS), 13)
         self.assertEqual(ids, expected)
         self.assertEqual(
             PROVIDER_PRESETS_BY_ID["gemini"]["default_base_url"],
@@ -156,7 +155,6 @@ class TestConfigStore(unittest.TestCase):
         self.assertEqual(PROVIDER_PRESETS_BY_ID["siliconflow"]["default_model"], "deepseek-ai/DeepSeek-V4.1-Flash")
         self.assertEqual(PROVIDER_PRESETS_BY_ID["deepseek"]["default_model"], "deepseek-flash")
         self.assertEqual(PROVIDER_PRESETS_BY_ID["openai"]["default_model"], "gpt-6.2-sol")
-        self.assertEqual(PROVIDER_PRESETS_BY_ID["anthropic"]["default_model"], "claude-sonnet-5-5")
         self.assertEqual(PROVIDER_PRESETS_BY_ID["xai"]["default_model"], "grok-4.7")
         self.assertEqual(PROVIDER_PRESETS_BY_ID["mistral"]["default_model"], "mistral-large-latest")
         self.assertEqual(PROVIDER_PRESETS_BY_ID["ollama"]["default_model"], "qwen3:8b")
@@ -297,15 +295,8 @@ class TestConfigStore(unittest.TestCase):
             self.assertTrue(res_gem["ok"])
             self.assertEqual(captured[-1].get_header("Authorization"), "Bearer AIzaTestKey1234")
 
-            res_ant = test_llm_connection(
-                "anthropic",
-                "claude-sonnet-5-5",
-                api_key="sk-ant-test-5678",
-                config_path=cfg_path,
-                opener=fake_open,
-            )
-            self.assertTrue(res_ant["ok"])
-            self.assertEqual(captured[-1].get_header("X-api-key"), "sk-ant-test-5678")
+            res_ant = test_llm_connection("anthropic", "claude-sonnet-5-5", api_key="sk-ant-test-5678", config_path=cfg_path, opener=fake_open)
+            self.assertFalse(res_ant["ok"])
 
             # Missing required key returns ok=False cleanly without network call
             with patch.dict(os.environ, {}, clear=True):
