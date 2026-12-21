@@ -1,6 +1,6 @@
 ---
 name: podcast-agent-skill
-description: Universal local-first AI Agent Skill for podcasts across Claude Code, Antigravity, Codex, Cursor, and OpenClaw. Transcribe episodes from 15+ podcast platforms locally with zero-HF_TOKEN diarization (75x RT Apple Silicon MLX + CoreML or faster-whisper), synthesize 9-language bilingual notes, run cited Q&A, and export to Obsidian, Notion, Readwise, Logseq, Tana, Anki, Markdown, or SRT.
+description: Universal local-first AI Agent Skill for podcasts across Antigravity, Codex, Cursor, and OpenClaw. Transcribe episodes from 15+ podcast platforms locally with zero-HF_TOKEN diarization (75x RT Apple Silicon MLX + CoreML or faster-whisper), synthesize 9-language bilingual notes, run cited Q&A, and export to Obsidian, Notion, Readwise, Logseq, Tana, Anki, Markdown, or SRT.
 license: MIT
 metadata:
   version: "0.2.0"
@@ -8,7 +8,7 @@ metadata:
 
 # Podcast Agent Skill (Universal Local-First Podcast Pipeline)
 
-Turn any podcast episode — from **15+ global and Chinese podcast platforms** — into structured notes, **9-language bilingual transcripts**, cross-episode cited Q&A, and exports to **11 PKM & study targets** (`Obsidian`, `Notion`, `Readwise`, `Logseq`, `Tana`, `Anki`, `Bear/Apple Notes Markdown`, `SRT`, `VTT`, `HTML`, `JSON`) directly from your AI coding agent (**Claude Code, Antigravity, Codex, Cursor, OpenClaw**).
+Turn any podcast episode — from **15+ global and Chinese podcast platforms** — into structured notes, **9-language bilingual transcripts**, cross-episode cited Q&A, and exports to **11 PKM & study targets** (`Obsidian`, `Notion`, `Readwise`, `Logseq`, `Tana`, `Anki`, `Bear/Apple Notes Markdown`, `SRT`, `VTT`, `HTML`, `JSON`) directly from your AI coding agent (**Antigravity, Codex, Cursor, OpenClaw**).
 
 > Looking for a visual Web Reader, double-click macOS App, Docker Compose self-hosting, or native SwiftUI iOS client? Check out sibling flagship repo **[PodLocal](https://github.com/JinghaoZhao/podlocal)** (Live Demo: https://podlocal.madvincent.app/demo/).
 
@@ -22,8 +22,8 @@ Turn any podcast episode — from **15+ global and Chinese podcast platforms** �
 - **Cross-Platform Local Acoustic Pipeline (Zero ASR API Keys, Zero `HF_TOKEN`)**:
   - **Apple Silicon (`--asr-backend mlx`, default on macOS arm64)**: `/usr/bin/afconvert` + `Senko` CoreML Pyannote VAD & CAM++ diarization (automatic pure-MLX Sortformer fallback) + `mlx-community/Qwen3-ASR-1.7B-8bit` (~45s for a 56-min episode, ~75× RT).
   - **Linux / Windows / Intel Mac (`--asr-backend faster-whisper`, automatic fallback)**: runs cleanly with `faster-whisper` (`int8` CPU / `float16` NVIDIA CUDA).
-- **Zero-Extra-Key Host Agent Synthesis OR 14 Standalone AI Providers**:
-  - **Host Agent Mode (Recommended inside Claude Code / Antigravity / Codex / Cursor)**: Run Stages 1–2 locally (`ingest` + `transcribe`), then synthesize `notes.json` directly using your active Agent context following `prompts/podwise_synthesis.md` — **zero extra LLM API keys required**!
+- **Zero-Extra-Key Host Agent Synthesis OR 13 Standalone AI Providers (Anthropic/Claude Removed)**:
+  - **Host Agent Mode (Recommended inside Antigravity / Codex / Cursor / OpenClaw)**: Run Stages 1–2 locally (`ingest` + `transcribe`), then synthesize `notes.json` directly using your active Agent context following `prompts/podwise_synthesis.md` — **zero extra LLM API keys required**!
   - **Standalone CLI / Batch Mode**: Supports **13 built-in AI platforms (Anthropic/Claude removed)** (`ollama`, `gemini`, `groq`, `openrouter`, `openai`, `xai`, `deepseek`, `together`, `mistral`, `siliconflow`, `lmstudio`, `vllm`, `custom`) via `~/.podlocal/config.json` or environment variables, plus `--llm none` for pure offline transcription.
 - **Universal 9-Language Bilingual Mode (`--target-lang`)**:
   - Choose `none` (monolingual), `en`, `zh`, `ja`, `ko`, `es`, `fr`, `de`, or `pt`.
