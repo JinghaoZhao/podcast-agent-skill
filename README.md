@@ -60,8 +60,8 @@ Then simply paste any podcast link or ask your agent:
 - **Cross-Platform Local ASR (Zero ASR API Keys, Zero `HF_TOKEN`)**:
   - **Apple Silicon Macs (`--asr-backend mlx`)**: ~45s for a 56-minute episode (~75× RT) via **Senko** CoreML diarization + **Qwen3-ASR-1.7B-8bit** MLX.
   - **Linux / Windows / Intel Macs (`--asr-backend faster-whisper`)**: automatic cross-platform fallback (`int8` CPU / `float16` CUDA).
-- **Zero-Extra-Key Host Agent Synthesis OR 14 AI Platforms**:
-  - Let **Claude Code / Antigravity / Codex / Cursor** synthesize notes directly with zero extra API keys — or automate batch CLI runs with **Ollama, LM Studio, vLLM, Google Gemini (Free Tier), Groq (Free Tier), OpenRouter, OpenAI, xAI Grok, DeepSeek, Together AI, Mistral AI, SiliconFlow**, or any custom OpenAI-compatible endpoint.
+- **Zero-Extra-Key Host Agent Synthesis OR 13 Built-In AI Platforms (Anthropic/Claude Removed)**:
+  - Let **Antigravity / Codex / Cursor / OpenClaw** synthesize notes directly with zero extra API keys — or automate batch CLI runs with **Ollama, LM Studio, vLLM, Google Gemini (Free Tier), Groq (Free Tier), OpenRouter, OpenAI, xAI Grok, DeepSeek, Together AI, Mistral AI, SiliconFlow**, or any custom OpenAI-compatible endpoint.
 - **Universal 9-Language Bilingual Mode (`--target-lang`)**:
   - `none` (monolingual), `en`, `zh`, `ja`, `ko`, `es`, `fr`, `de`, `pt`.
 - **Cross-Episode "Ask Your Library" RAG (`podcast-agent ask`)**:

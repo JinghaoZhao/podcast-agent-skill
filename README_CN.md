@@ -15,7 +15,7 @@
 
 </div>
 
-> **由 `podcast-to-notion-skill` 正式升级更名为 `podcast-agent-skill`（`v0.2.0`）！** 所有旧 GitHub 链接永久自动 301 跳转。原生 Notion MCP 紫底双语同步依然 100% 保留，同时全面升级为 **15+ 全球播客输入 + 11 种知识库导出 + 9 语种双语 + 14 个 AI 平台 + macOS/Linux/Win 跨平台本地转写**！
+> **由 `podcast-to-notion-skill` 正式升级更名为 `podcast-agent-skill`（`v0.2.0`）！** 所有旧 GitHub 链接永久自动 301 跳转。原生 Notion MCP 紫底双语同步依然 100% 保留，同时全面升级为 **15+ 全球播客输入 + 11 种知识库导出 + 9 语种双语 + 13 个内置 AI 平台（已移除 Anthropic/Claude）+ macOS/Linux/Win 跨平台本地转写**！
 >
 > **想要带可视化 Web 阅读器、双击启动 macOS App、Docker 自托管或原生 SwiftUI iOS App 的完整客户端？** 请看兄弟旗舰仓库 **[PodLocal](https://github.com/JinghaoZhao/podlocal)**（[选择你的设备](https://podlocal.madvincent.app/zh/#start)）。
 
@@ -53,8 +53,8 @@ npx skills add JinghaoZhao/podcast-agent-skill -g -a claude-code
 - **跨平台本地转写（零语音 API 费用、零 `HF_TOKEN`）**：
   - **Apple Silicon Mac（`mlx`）**：Senko CoreML 说话人分离 + Qwen3-ASR-1.7B-8bit，56 分钟播客约 **45 秒**完成（~75× 实时），中英混说识别极稳。
   - **Linux / Windows / Intel Mac（`faster-whisper`）**：自动无痛回退 CPU `int8` / CUDA `float16`。
-- **零额外 Key 复用宿主 Agent，或接入 14 个 AI 平台**：
-  - 在 Claude Code / Antigravity / Codex / Cursor 里可直接复用当前 Agent 零额外费用生成笔记；也支持批量 CLI 调用 **Ollama / LM Studio / vLLM（免费离线）**、**Gemini / Groq / OpenRouter / 硅基流动（免费额度）**、**DeepSeek / OpenAI / Claude / Grok / Together / Mistral**。
+- **零额外 Key 复用宿主 Agent，或接入 13 个内置 AI 平台（已移除 Claude）**：
+  - 在 Antigravity / Codex / Cursor / OpenClaw 里可直接复用当前 Agent 零额外费用生成笔记；也支持批量 CLI 调用 **Ollama / LM Studio / vLLM（免费离线）**、**Gemini / Groq / OpenRouter / 硅基流动（免费额度）**、**DeepSeek / OpenAI / Grok / Together / Mistral** 或任意自定义 OpenAI 兼容接口。
 - **9 语种通用双语对照（`--target-lang`）**：支持 `none`、`zh`、`en`、`ja`、`ko`、`es`、`fr`、`de`、`pt`。
 - **跨集知识库问答（`podcast-agent ask`）**：中英双语 BM25 + 可选 LLM 综合回答，附带 `[MM:SS]` 精准时间戳引用。
 
