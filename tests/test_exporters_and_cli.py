@@ -509,6 +509,33 @@ class TestCLI(unittest.TestCase):
         self.assertTrue(called["demo"])
         self.assertFalse(called["open_browser"])
 
+    def test_cli_doctor_detects_missing_single_episode_and_valid_library(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            missing = root / "does-not-exist"
+            rep_missing = cli.collect_doctor_report(missing)
+            self.assertFalse(rep_missing["episodes_library"]["exists"])
+            self.assertEqual(rep_missing["episodes_library"]["readable_episodes_count"], 0)
+
+            ep_dir = root / "episodes" / "ep_doc_1"
+            ep_dir.mkdir(parents=True)
+            (ep_dir / "metadata.json").write_text(json.dumps(_sample_metadata()), encoding="utf-8")
+            (ep_dir / "notes.json").write_text(json.dumps(_sample_bilingual_notes()), encoding="utf-8")
+
+            rep_single = cli.collect_doctor_report(ep_dir)
+            self.assertTrue(rep_single["episodes_library"]["exists"])
+            self.assertTrue(rep_single["episodes_library"]["points_to_single_episode"])
+            self.assertIn("parent library directory", str(rep_single["episodes_library"]["hint"]))
+            self.assertNotIn(str(root), str(rep_single["episodes_library"]["hint"]))
+
+            buf = io.StringIO()
+            with patch("sys.stdout", buf):
+                rc = cli.main(["doctor", "--episodes-dir", str(root / "episodes"), "--json"])
+            self.assertEqual(rc, 0)
+            parsed = json.loads(buf.getvalue())
+            self.assertTrue(parsed["episodes_library"]["exists"])
+            self.assertEqual(parsed["episodes_library"]["readable_episodes_count"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()
