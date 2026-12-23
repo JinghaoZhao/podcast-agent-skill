@@ -536,6 +536,16 @@ class TestCLI(unittest.TestCase):
             self.assertTrue(parsed["episodes_library"]["exists"])
             self.assertEqual(parsed["episodes_library"]["readable_episodes_count"], 1)
 
+            non_obj_dir = root / "bad_lib" / "ep_array"
+            non_obj_dir.mkdir(parents=True)
+            (non_obj_dir / "notes.json").write_text("[]", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                cli._load_episode_data(non_obj_dir)
+            rep_bad = cli.collect_doctor_report(root / "bad_lib")
+            self.assertEqual(rep_bad["episodes_library"]["readable_episodes_count"], 0)
+            self.assertEqual(rep_bad["episodes_library"]["skipped_unreadable_count"], 1)
+            self.assertIn("failed to load", str(rep_bad["episodes_library"]["hint"]))
+
 
 if __name__ == "__main__":
     unittest.main()
